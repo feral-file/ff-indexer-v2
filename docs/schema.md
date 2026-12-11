@@ -22,7 +22,7 @@ The database includes the following main tables:
 - `provenance_events` - Historical provenance events (mint, transfer, burn, etc.)
 - `media_assets` - Media files associated with tokens (images, videos, etc.)
 - `token_media_health` - Health status of token media URLs
-- `token_moderation_verdicts` - Per-source moderation verdicts (source of truth behind `tokens.moderation_status`; see [token_moderation.md](token_moderation.md))
+- `token_moderation_verdicts` - Per-source moderation verdicts (source of truth behind `tokens.moderation_status`)
 - `releases` - Cross-vendor release abstraction (Feral File series, Art Blocks projects, fxhash generative tokens, objkt custom collections, OpenSea collections) with stable internal id and optional human-readable slug (migration 018; `vendor_release_slug` added in 019)
 - `release_members` - Ordered token membership within a release; `mint_number` is authoritative and 1-based (migration 018)
 - `watched_addresses` - Addresses being monitored for indexing
@@ -259,14 +259,14 @@ L1 render-probe observations, one row per media URL (keyed like `token_media_hea
 **Purpose**:
 - Catches media that passes byte-level (L0) validation but paints nothing in a browser: gateway error pages served as valid HTML, blank canvases, pages that never finish loading
 - Holds the URL-level record of an active gate (`health_gated`), so a token that newly references an already-gated URL inherits it instead of entering the sweep as `unknown`
-- Debounces transient failures: `blank` gates only after `render_probe.failure_gate_threshold` consecutive probes, while a `known_bad_fingerprint` match gates immediately; `stalled` is recorded but never counts (no evidence — see [media_viewability.md](media_viewability.md))
+- Debounces transient failures: `blank` gates only after `render_probe.failure_gate_threshold` consecutive probes, while a `known_bad_fingerprint` match gates immediately; `stalled` is recorded but never counts (no evidence)
 - Captures `baseline_phash` for future drift detection; nothing compares against it yet (feral-file#3485)
 
 **Note**: Rows are keyed by URL, not by token, because a render verdict is a property of the URL — one probe serves every token referencing it. Probe rows outlive the `token_media_health` rows that reference the same URL: those are deleted when the last token moves away, while the verdict (and any gate it holds) must survive.
 
 ### token_moderation_verdicts
 
-Source of truth for token moderation: one row per (token, source), where a source is a moderating vendor (`opensea`, `objkt`) or Feral File's own moderation system (`feralfile`, reserved — no writer yet). Rows exist only after a source has actually published a verdict; absence means "no opinion", deliberately distinct from a `none` verdict (tri-state). `tokens.moderation_status` is the materialized combination, recomputed transactionally on every verdict write. The moderation verdict sweeper re-checks vendor rows on the `next_check_at` schedule. See [token_moderation.md](token_moderation.md) for the full design.
+Source of truth for token moderation: one row per (token, source), where a source is a moderating vendor (`opensea`, `objkt`) or Feral File's own moderation system (`feralfile`, reserved — no writer yet). Rows exist only after a source has actually published a verdict; absence means "no opinion", deliberately distinct from a `none` verdict (tri-state). `tokens.moderation_status` is the materialized combination, recomputed transactionally on every verdict write. The moderation verdict sweeper re-checks vendor rows on the `next_check_at` schedule.
 
 | Column | Type | Description |
 |--------|------|-------------|
@@ -445,7 +445,7 @@ For owner-based indexing functionality with budgeted indexing mode support.
 
 ### address_scan_sessions
 
-Checkpointed Ethereum owner-scan progress (migration 027). One active session per (chain, address); completed sessions are deleted. See [Address scan sessions](address_scan_sessions.md) for the design.
+Checkpointed Ethereum owner-scan progress (migration 027). One active session per (chain, address); completed sessions are deleted.
 
 | Column | Type | Description |
 |--------|------|-------------|
@@ -686,7 +686,7 @@ Audit log of webhook delivery attempts with status tracking and response details
 - `broken` - URL is not accessible, or its content failed validation (see `token_media_health.failure_reason`)
 
 ### render_probe_verdict
-Added in migration 023. What headless chromium painted for a media URL; see [media_viewability.md](media_viewability.md).
+Added in migration 023. What headless chromium painted for a media URL:
 - `rendered_ok` - A non-degenerate frame was captured
 - `blank` - The captured frame is near-uniform (no visible output); gates only after `render_probe.failure_gate_threshold` consecutive probes
 - `stalled` - The page failed to load or screenshot within the timeout; recorded for telemetry, carries the counter and gate unchanged, never gates (migration 028 reset every legacy counter, once, with the indexer stopped)
@@ -694,7 +694,7 @@ Added in migration 023. What headless chromium painted for a media URL; see [med
 
 ### moderation_source
 - `opensea` - OpenSea moderation verdict (NFT API `is_disabled`)
-- `objkt` - objkt moderation verdict (token `flag` = `banned` or `removed` — both takedown states count as spam; see [token_moderation.md](token_moderation.md))
+- `objkt` - objkt moderation verdict (token `flag` = `banned` or `removed` — both takedown states count as spam)
 - `feralfile` - Feral File's own moderation system (reserved; wins outright over vendor verdicts in both directions)
 
 ### moderation_status

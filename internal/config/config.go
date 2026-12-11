@@ -818,7 +818,7 @@ func validateRenderProbeConfig(c *RenderProbeConfig, mediaEnabled bool, mediaQue
 			"the render probe navigates untrusted pages in a browser whose request validation is "+
 			"hostname-based and therefore open to DNS rebinding at dial time. Restrict the media "+
 			"worker's network egress from loopback/private/link-local/metadata ranges, then set this "+
-			"flag (see docs/media_viewability.md)")
+			"flag (run scripts/render-probe-preflight.sh)")
 	}
 	if c.BatchSize < 1 {
 		invalid = append(invalid, "render_probe.batch_size must be at least 1")
