@@ -73,16 +73,10 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for detailed local development setup.
 
 - **[Agent Guide](AGENTS.md)** - Repository workflow, canonical verification, and PR/review contract for agents and contributors
 - **[Architecture](docs/architecture.md)** - System design, components, and data flow diagrams
-- **[Indexing flows](docs/indexing_flows.md)** - How chain events, address sweeps, token indexing, and metadata/media pipelines connect
-- **[Address scan sessions](docs/address_scan_sessions.md)** - Checkpointed Ethereum owner discovery: window-major scan, staged logs, persisted token list, quota-paced indexing
-- **[Ethereum contract adapters](docs/ethereum_contract_adapters.md)** - Legacy and configured pre-ERC-721/1155 contracts (`contracts.json`, `GenericAdapter`, provenance modes)
-- **[Artist & DID resolution](docs/artist_did_resolution.md)** - How artist names and `did:pkh` identifiers are derived (on-chain JSON vs vendor enrichment)
-- **[Token Moderation](docs/token_moderation.md)** - Vendor-moderated spam filtering: verdict model, sweeper scheduling, read-path filtering
 - **[Database Schema](docs/schema.md)** - Complete database schema and migration notes
 - **[Development Guide](DEVELOPMENT.md)** - Local development setup, seed data, and scripts
 - **[Cloudflare log streaming](docs/cloudflare_log_streaming.md)** - stdout plus the shared authenticated application-log Stream
 - **[Contributing Guide](CONTRIBUTING.md)** - Setup, linting, testing, and PR process
-- **[Roadmap](roadmap.md)** - Planned features and future improvements
 
 ## Components
 
@@ -93,7 +87,7 @@ All of the following run inside the **`ff-indexer`** process (goroutines) by def
 - **Worker media** — polls the `media_index` job queue (requires CGO / full Docker image and is disabled by default unless `FF_INDEXER_MEDIA_ENABLED=true`). Video upload to Stream is further gated by `FF_INDEXER_VIDEO_PROCESSING_ENABLED` (default `false`); see [DEVELOPMENT.md](DEVELOPMENT.md).
 - **API server** — REST and GraphQL
 - **Sweeper (media)** — Media URL health checks
-- **Sweeper (moderation)** — Re-checks OpenSea/objkt moderation verdicts on a per-row schedule so late takedowns and appealed reversals converge; see [Token Moderation](docs/token_moderation.md)
+- **Sweeper (moderation)** — Re-checks OpenSea/objkt moderation verdicts on a per-row schedule so late takedowns and appealed reversals converge
 
 Application logs always go to stdout. Deployments can also batch the same
 structured records to the shared authenticated Cloudflare Pipeline Stream; see

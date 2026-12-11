@@ -581,7 +581,7 @@ Migration `021.sql` creates `token_moderation_verdicts` but leaves it empty, and
 
 `021_reindex.sql` inserts one `IndexTokenMetadata` job per token with `vendor IN ('opensea', 'objkt')` in `enrichment_sources`. Those are the only moderating vendors, matching `schema.ModerationSourceForVendor` — other vendors get no verdict at indexing time either, so re-enriching them would spend vendor quota to write nothing.
 
-fxhash is deliberately not covered. `enhanceFxhash` falls back to `enhanceObjkt` when the fxhash API has no gentk for a token, and those rows are stored as `vendor='objkt'`, so that subset is picked up; tokens fxhash does index are stored as `vendor='fxhash'` and are skipped. This matches the enricher's behavior and is the intended coverage gap for curated surfaces — see the accepted-gaps list in `docs/token_moderation.md`.
+fxhash is deliberately not covered. `enhanceFxhash` falls back to `enhanceObjkt` when the fxhash API has no gentk for a token, and those rows are stored as `vendor='objkt'`, so that subset is picked up; tokens fxhash does index are stored as `vendor='fxhash'` and are skipped. This matches the enricher's behavior and is an intentional coverage gap for curated surfaces.
 
 **Why reindex rather than derive from stored vendor JSON:** `enrichment_sources.vendor_json` often does contain objkt's `flag` and OpenSea's `is_disabled` today, but it is a snapshot of whatever fields the enricher kept at the time it ran — accumulated across every version of that code — not a guarantee that any given field exists on every historical row. Migration `018_reindex` hit exactly this and documents four fields missing from older rows.
 
@@ -605,7 +605,7 @@ WHERE vendor IN ('opensea', 'objkt')
 GROUP BY vendor;
 ```
 
-See `docs/token_moderation.md` for mitigations (longer `initial_recheck_interval`, or pacing the INSERT in batches) if the count is large.
+If the count is large, mitigate burst pressure with a longer `initial_recheck_interval` or by pacing the INSERT in batches.
 
 **Idempotency:** Uses `ON CONFLICT ... DO NOTHING` on the partial unique index `jobs_unique_key_active`. Safe to re-run.
 
