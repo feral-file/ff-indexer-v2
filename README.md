@@ -1,5 +1,19 @@
 # FF-Indexer v2
 
+> [!WARNING]
+> **Archived: no longer maintained.** Feral File turned off its FF-Indexer v2
+> deployment on 2026-12-15 and archived this repository on 2026-12-21.
+> There will be no further releases, bug fixes, or security fixes, and issues
+> and pull requests are closed to new activity.
+>
+> - The public endpoints (`indexer-v2.feralfile.com`, `indexer.feralfile.com`)
+>   are offline.
+> - Feral File clients now read token and ownership data from
+>   [Raster](https://raster.art) instead.
+> - The code stays available under the MPL-2.0 license for reference and for
+>   anyone who wants to fork it. Everything below describes the project as it
+>   was when it was last maintained.
+
 [![Tests](https://github.com/feral-file/ff-indexer-v2/actions/workflows/test.yaml/badge.svg)](https://github.com/feral-file/ff-indexer-v2/actions/workflows/test.yaml)
 [![Lint](https://github.com/feral-file/ff-indexer-v2/actions/workflows/lint.yaml/badge.svg)](https://github.com/feral-file/ff-indexer-v2/actions/workflows/lint.yaml)
 [![codecov](https://codecov.io/github/feral-file/ff-indexer-v2/graph/badge.svg?token=8S74fEIBNs)](https://codecov.io/github/feral-file/ff-indexer-v2)
