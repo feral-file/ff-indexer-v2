@@ -274,7 +274,8 @@ render_probe:
   # classify correctly before the probe may gate anything. In-browser request validation is
   # hostname-based, so DNS rebinding between validation and chromium's dial can only be
   # closed by network-level egress policy — this flag does not implement it, it makes
-  # enabling the probe without it a deliberate choice. See docs/media_viewability.md.
+  # enabling the probe without it a deliberate choice. Run scripts/render-probe-preflight.sh
+  # in the target runtime before setting it.
   egress_restricted: false
   failure_gate_threshold: 2
   recheck_interval: 168h
@@ -296,8 +297,7 @@ render_probe:
   # max_distance small (4-8): a loose tolerance matches real art and hides it.
   #
   # The starter set below was measured against the live public gateways (2026-08-12)
-  # with this probe's own pipeline; methodology and Hamming margins are documented in
-  # docs/media_viewability.md. Kubo's pages render bit-identically across ipfs.io and
+  # with this probe's own pipeline. Kubo's pages render bit-identically across ipfs.io and
   # dweb.link, so one entry covers every Kubo gateway. Today these pages ship with
   # non-2xx statuses (the byte-level probe catches them first); the fingerprints are the
   # insurance for the day a gateway or CDN serves the same body with HTTP 200 — the

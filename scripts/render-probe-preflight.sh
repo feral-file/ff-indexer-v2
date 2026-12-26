@@ -4,7 +4,6 @@
 # Run this INSIDE the target CGO image (the container the media worker will run as), in
 # the network position it will deploy to. A passing run is the evidence that
 # render_probe.egress_restricted attests to; attach the output to the deploy.
-# See docs/media_viewability.md "Pre-deployment gate".
 #
 # Exit code 0 = every check passed. Any failure exits non-zero with the failing section
 # printed, so the output is a recordable pass/fail artifact.
@@ -53,4 +52,4 @@ if [ "$fail" -ne 0 ]; then
 fi
 echo "PREFLIGHT PASSED — this run is the evidence render_probe.egress_restricted attests to"
 echo "Remaining manual step: probe one known-good and one known-bad URL through a worker"
-echo "in this environment (docs/media_viewability.md, Pre-deployment gate, step 2)."
+echo "in this environment (a real HTML artwork records rendered_ok; a gateway error page probed twice gates)."

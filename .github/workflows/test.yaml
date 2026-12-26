@@ -123,8 +123,8 @@ jobs:
     # WebGL-through-SwiftShader, startup self-check) and the egress-vector measurement
     # both run against the Google Chrome preinstalled on GitHub's ubuntu runners. This
     # closes the "browser behavior is unverified by CI" gap for every PR; the runner is
-    # still not the deployment image, so the target-image preflight in
-    # docs/media_viewability.md remains the per-environment gate.
+    # still not the deployment image, so scripts/render-probe-preflight.sh
+    # remains the per-environment gate.
     name: Render Probe (Chromium)
     runs-on: ubuntu-latest
     permissions:
